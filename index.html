@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foundations of Quality and Productivity Management</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2c5aa0;
+            --primary-light: #4a7bc8;
+            --secondary: #1e3a5f;
+            --accent: #e74c3c;
+            --success: #27ae60;
+            --light: #f5f7fa;
+            --dark: #2c3e50;
+            --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --transition: all 0.4s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Roboto', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e8edf5 100%);
+            color: #333;
+            line-height: 1.7;
+            min-height: 100vh;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            color: white;
+            padding: 2.5rem 0;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            border-radius: 0 0 25px 25px;
+            margin-bottom: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ffffff' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+            opacity: 0.3;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .logo i {
+            font-size: 3.5rem;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+        }
+        
+        .logo h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .course-info {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .info-item i {
+            font-size: 1.5rem;
+        }
+        
+        .info-item span {
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+        
+        .tabs {
+            display: flex;
+            background-color: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            margin-bottom: 40px;
+            position: relative;
+        }
+        
+        .tab {
+            flex: 1;
+            text-align: center;
+            padding: 20px 0;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 700;
+            font-size: 1.1rem;
+            border-bottom: 4px solid transparent;
+            color: #555;
+        }
+        
+        .tab:hover {
+            background-color: #f8f9fa;
+            color: var(--primary);
+        }
+        
+        .tab.active {
+            border-bottom: 4px solid var(--primary);
+            color: var(--primary);
+            background-color: #f8f9fa;
+        }
+        
+        .content-section {
+            display: none;
+            animation: fadeIn 0.6s ease;
+        }
+        
+        .content-section.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .card {
+            background-color: white;
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+            border-left: 5px solid var(--primary);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--primary-light));
+        }
+        
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+        }
+        
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .card-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--secondary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .card-title i {
+            color: var(--primary);
+        }
+        
+        .badge {
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+        }
+        
+        .badge-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+        }
+        
+        .badge-secondary {
+            background: linear-gradient(135deg, #6c757d, #868e96);
+            color: white;
+        }
+        
+        .badge-accent {
+            background: linear-gradient(135deg, var(--accent), #ff7b7b);
+            color: white;
+        }
+        
+        .specs {
+            margin: 25px 0;
+        }
+        
+        .spec-item {
+            display: flex;
+            margin-bottom: 16px;
+            padding: 14px;
+            background: linear-gradient(to right, #f8f9fa, #ffffff);
+            border-radius: 10px;
+            border-left: 3px solid var(--primary-light);
+            transition: var(--transition);
+        }
+        
+        .spec-item:hover {
+            background: linear-gradient(to right, #e3f2fd, #f0f8ff);
+            transform: translateX(5px);
+        }
+        
+        .spec-label {
+            font-weight: 700;
+            width: 200px;
+            color: var(--dark);
+            font-size: 1.05rem;
+        }
+        
+        .spec-value {
+            flex: 1;
+            color: #555;
+            font-size: 1.05rem;
+        }
+        
+        .module-list {
+            list-style-type: none;
+            margin: 20px 0;
+        }
+        
+        .module-item {
+            padding: 15px;
+            margin-bottom: 12px;
+            background: linear-gradient(to right, #f8f9fa, #ffffff);
+            border-radius: 10px;
+            border-left: 3px solid var(--primary-light);
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .module-item:hover {
+            background: linear-gradient(to right, #e3f2fd, #f0f8ff);
+            transform: translateX(5px);
+        }
+        
+        .module-item::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: var(--primary);
+            transition: var(--transition);
+        }
+        
+        .module-item:hover::before {
+            width: 8px;
+        }
+        
+        .module-number {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            font-weight: 700;
+            margin-right: 10px;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 60px;
+            color: #666;
+            border-top: 1px solid #eaeaea;
+            background: white;
+            border-radius: 20px 20px 0 0;
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.05);
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 20px;
+            }
+            
+            .logo {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .logo h1 {
+                font-size: 1.8rem;
+            }
+            
+            .course-info {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .tabs {
+                flex-direction: column;
+            }
+            
+            .spec-item {
+                flex-direction: column;
+            }
+            
+            .spec-label {
+                width: 100%;
+                margin-bottom: 8px;
+            }
+            
+            .card-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.8s ease;
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(44, 90, 160, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(44, 90, 160, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(44, 90, 160, 0); }
+        }
+        
+        .competency-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .competency-item {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            padding: 12px 20px;
+            border-radius: 50px;
+            font-weight: 500;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: var(--transition);
+        }
+        
+        .competency-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+        }
+        
+        .sub-list {
+            margin-left: 30px;
+            margin-top: 10px;
+        }
+        
+        .sub-list li {
+            margin-bottom: 8px;
+            position: relative;
+            padding-left: 15px;
+        }
+        
+        .sub-list li::before {
+            content: "•";
+            color: var(--primary);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-chart-line"></i>
+                    <div>
+                        <h1>Foundations of Quality and Productivity Management</h1>
+                        <p class="description">Essential pillars for achieving organizational excellence</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="course-info">
+                <div class="info-item">
+                    <i class="fas fa-layer-group"></i>
+                    <span>Course Category: Quality and Productivity</span>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-clock"></i>
+                    <span>Duration: 5 Days</span>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-signal"></i>
+                    <span>Course Level: Intermediate</span>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="tabs">
+            <div class="tab active" data-tab="intro">Introduction</div>
+            <div class="tab" data-tab="objectives">Objectives</div>
+            <div class="tab" data-tab="audience">Target Audience</div>
+            <div class="tab" data-tab="competencies">Competencies</div>
+            <div class="tab" data-tab="outline">Course Outline</div>
+        </div>
+        
+        <!-- Introduction -->
+        <div class="content-section active" id="intro">
+            <div class="card fade-in">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <i class="fas fa-info-circle"></i>
+                        Course Introduction
+                    </h2>
+                </div>
+                
+                <div class="specs">
+                    <div class="spec-item">
+                        <div class="spec-label">Description:</div>
+                        <div class="spec-value">
+                            <p>Quality and productivity are essential pillars for achieving organizational excellence. This course introduces participants to the core principles and practices of quality and productivity management, focusing on how to design, implement, and sustain systems that drive continuous improvement and operational efficiency. Participants will learn to identify inefficiencies, measure performance, and apply quality assurance techniques to optimize resources and outcomes across departments.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="spec-item">
+                        <div class="spec-label">Methodology:</div>
+                        <div class="spec-value">
+                            <p>The course combines various teaching methods, including instructor-led presentations, group discussions, case study analyses, and assessments through quizzes and a final exam to engage participants and ensure they understand and retain the material.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Objectives -->
+        <div class="content-section" id="objectives">
+            <div class="card fade-in">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <i class="fas fa-bullseye"></i>
+                        Course Objectives
+                    </h2>
+                </div>
+                
+                <div class="specs">
+                    <div class="spec-item">
+                        <div class="spec-label">Objective 1:</div>
+                        <div class="spec-value">Define quality and productivity within an organizational context.</div>
+                    </div>
+                    
+                    <div class="spec-item">
+                        <div class="spec-label">Objective 2:</div>
+                        <div class="spec-value">Identify and analyze the causes of process defects.</div>
+                    </div>
+                    
+                    <div class="spec-item">
+                        <div class="spec-label">Objective 3:</div>
+                        <div class="spec-value">Implement effective quality control and assurance measures.</div>
+                    </div>
+                    
+                    <div class="spec-item">
+                        <div class="spec-label">Objective 4:</div>
+                        <div class="spec-value">Measure and track productivity using key performance metrics.</div>
+                    </div>
+                    
+                    <div class="spec-item">
+                        <div class="spec-label">Objective 5:</div>
+                        <div class="spec-value">Promote a culture of continuous improvement across the organization.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Target Audience -->
+        <div class="content-section" id="audience">
+            <div class="card fade-in">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <i class="fas fa-users"></i>
+                        Target Audience
+                    </h2>
+                </div>
+                
+                <div class="specs">
+                    <div class="spec-item">
+                        <div class="spec-label">Group 1:</div>
+                        <div class="spec-value">Quality and Process Improvement Professionals</div>
+                    </div>
+                    
+                    <div class="spec-item">
+                        <div class="spec-label">Group 2:</div>
+                        <div class="spec-value">Operations and Production Supervisors</div>
+                    </div>
+                    
+                    <div class="spec-item">
+                        <div class="spec-label">Group 3:</div>
+                        <div class="spec-value">Quality Control and Assurance Staff</div>
+                    </div>
+                    
+                    <div class="spec-item">
+                        <div class="spec-label">Group 4:</div>
+                        <div class="spec-value">Team Leaders seeking to enhance productivity outcomes</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Competencies -->
+        <div class="content-section" id="competencies">
+            <div class="card fade-in">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <i class="fas fa-tasks"></i>
+                        Targeted Competencies
+                    </h2>
+                </div>
+                
+                <div class="competency-list">
+                    <div class="competency-item">Quality Control and Assurance</div>
+                    <div class="competency-item">Process Analysis and Improvement</div>
+                    <div class="competency-item">Productivity Measurement</div>
+                    <div class="competency-item">Performance Monitoring</div>
+                    <div class="competency-item">Continuous Improvement Leadership</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Course Outline -->
+        <div class="content-section" id="outline">
+            <div class="card fade-in">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <i class="fas fa-book-open"></i>
+                        Course Outline
+                    </h2>
+                </div>
+                
+                <ul class="module-list">
+                    <li class="module-item">
+                        <span class="module-number">1</span>
+                        <strong>Introduction to Quality and Productivity</strong>
+                        <ul class="sub-list">
+                            <li>Overview of quality and productivity concepts</li>
+                            <li>Importance of quality in organizational success</li>
+                            <li>Fundamentals of productivity measurement</li>
+                            <li>Linking quality improvement to efficiency goals</li>
+                        </ul>
+                    </li>
+                    
+                    <li class="module-item">
+                        <span class="module-number">2</span>
+                        <strong>Quality Control and Assurance Systems</strong>
+                        <ul class="sub-list">
+                            <li>Principles of quality assurance</li>
+                            <li>Tools and techniques for quality control</li>
+                            <li>Inspection and audit mechanisms</li>
+                            <li>Maintaining product and service standards</li>
+                        </ul>
+                    </li>
+                    
+                    <li class="module-item">
+                        <span class="module-number">3</span>
+                        <strong>Measuring and Tracking Productivity</strong>
+                        <ul class="sub-list">
+                            <li>Productivity indicators and KPIs</li>
+                            <li>Data collection and performance tracking</li>
+                            <li>Identifying root causes of inefficiencies</li>
+                            <li>Reporting and visualization techniques</li>
+                        </ul>
+                    </li>
+                    
+                    <li class="module-item">
+                        <span class="module-number">4</span>
+                        <strong>Process Improvement Methodologies</strong>
+                        <ul class="sub-list">
+                            <li>Process mapping and workflow analysis</li>
+                            <li>Lean and Six Sigma foundations</li>
+                            <li>Eliminating waste and optimizing flow</li>
+                            <li>Case studies on productivity enhancement</li>
+                        </ul>
+                    </li>
+                    
+                    <li class="module-item">
+                        <span class="module-number">5</span>
+                        <strong>Building a Culture of Continuous Improvement</strong>
+                        <ul class="sub-list">
+                            <li>Employee involvement and ownership</li>
+                            <li>Monitoring improvements through feedback</li>
+                            <li>Implementing corrective and preventive actions</li>
+                            <li>Sustaining long-term quality initiatives</li>
+                        </ul>
+                    </li>
+                    
+                    <li class="module-item">
+                        <span class="module-number">6</span>
+                        <strong>Practical Application and Case Studies</strong>
+                        <ul class="sub-list">
+                            <li>Collaborative exercises for applied learning</li>
+                            <li>Simulation of quality and productivity challenges</li>
+                            <li>Evaluation and group discussion</li>
+                            <li>Action planning for workplace implementation</li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <p>Designed to develop participants' competencies in Quality and Productivity Management - All rights reserved</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const tabs = document.querySelectorAll('.tab');
+            const contentSections = document.querySelectorAll('.content-section');
+            
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    // Remove active from all tabs
+                    tabs.forEach(t => t.classList.remove('active'));
+                    // Add active to clicked tab
+                    tab.classList.add('active');
+                    
+                    // Hide all content sections
+                    contentSections.forEach(section => {
+                        section.classList.remove('active');
+                    });
+                    
+                    // Show selected content section
+                    const tabId = tab.getAttribute('data-tab');
+                    document.getElementById(tabId).classList.add('active');
+                    
+                    // Add fade-in animation to cards
+                    const cards = document.querySelectorAll(`#${tabId} .card`);
+                    cards.forEach((card, index) => {
+                        card.style.animationDelay = `${index * 0.2}s`;
+                        card.classList.add('fade-in');
+                    });
+                });
+            });
+            
+            // Pulse effect for cards
+            setInterval(() => {
+                const cards = document.querySelectorAll('.card');
+                cards.forEach((card, index) => {
+                    if (index === 0) {
+                        card.classList.toggle('pulse');
+                        setTimeout(() => {
+                            card.classList.toggle('pulse');
+                        }, 100);
+                    }
+                });
+            }, 5000);
+            
+            // Interactive elements
+            const moduleItems = document.querySelectorAll('.module-item');
+            moduleItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    this.classList.toggle('active');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
